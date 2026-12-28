@@ -26,6 +26,8 @@ An interactive system design and distributed systems learning platform built wit
 
 SystemLab combines a structured distributed systems curriculum, real-world architecture case studies, a visual architecture canvas, and a deterministic workload simulator in a single web workspace. Learners can study core scaling concepts, experiment with live parameter sliders, wire up multi-tier architectures on a node-and-edge canvas, inject failures, and evaluate their designs against quantitative SLA targets.
 
+> **No Authentication Required:** SystemLab is an open-access workspace with no login, user accounts, or authentication setup required. All lessons, case studies, challenges, and architecture builder features are immediately accessible.
+
 ---
 
 ## Problem Statement and Motivation

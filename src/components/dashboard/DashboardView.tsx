@@ -106,7 +106,7 @@ const CASE_ESTIMATED_MINUTES: Record<string, number> = {
 
 export function DashboardView({ data }: { data: DashboardData }) {
   const { isDark } = useAppTheme();
-  const [greeting, setGreeting] = useState("Good evening, Sakthi");
+  const [greeting, setGreeting] = useState("Good evening");
   const [simSearch, setSimSearch] = useState("");
   const [simStatusFilter, setSimStatusFilter] = useState<SimStatus | "All">(
     "All"
@@ -118,9 +118,9 @@ export function DashboardView({ data }: { data: DashboardData }) {
 
   useEffect(() => {
     const hour = new Date().getHours();
-    if (hour < 12) setGreeting("Good morning, Sakthi");
-    else if (hour < 17) setGreeting("Good afternoon, Sakthi");
-    else setGreeting("Good evening, Sakthi");
+    if (hour < 12) setGreeting("Good morning");
+    else if (hour < 17) setGreeting("Good afternoon");
+    else setGreeting("Good evening");
   }, []);
 
   const { liveMetrics, chartBuckets } = useMemo(() => {

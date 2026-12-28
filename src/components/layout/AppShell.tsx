@@ -146,12 +146,12 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
 
             <div className="hidden lg:flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-[var(--bento-card)] border border-[var(--bento-border)] shadow-sm">
               <span className="h-7 w-7 rounded-full bg-[#1F8A4C] text-white text-xs font-semibold flex items-center justify-center">
-                SK
+                SL
               </span>
               <div className="leading-tight">
-                <div className="text-xs font-medium">Sakthi</div>
+                <div className="text-xs font-medium">Guest</div>
                 <div className="text-[11px] text-[var(--bento-muted)]">
-                  sakthi@systemlab.dev
+                  Open Workspace
                 </div>
               </div>
               <ChevronDown className="h-3.5 w-3.5 text-[var(--bento-muted)]" />
