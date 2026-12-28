@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: systemlab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: systemlab
+      POSTGRES_PASSWORD: systemlab_dev_password
+      POSTGRES_DB: systemlab
+    ports:
+      - "5433:5432"
+    volumes:
+      - systemlab_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U systemlab -d systemlab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: systemlab-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://systemlab:systemlab_dev_password@postgres:5432/systemlab?schema=public
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  systemlab_pgdata:

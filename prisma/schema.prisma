@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lesson {
+  id               String          @id @default(cuid())
+  slug             String          @unique
+  title            String
+  summary          String
+  category         String
+  difficulty       String
+  estimatedMinutes Int
+  orderIndex       Int
+  contentJson      Json
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  progress         LessonProgress?
+}
+
+model LessonProgress {
+  id        String   @id @default(cuid())
+  lessonId  String   @unique
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed Boolean  @default(false)
+  quizScore Int?
+  attempts  Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model ArchitectureDesign {
+  id          String                @id @default(cuid())
+  name        String
+  description String
+  nodesJson   Json
+  edgesJson   Json
+  nodeCount   Int                   @default(0)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  submissions ChallengeSubmission[]
+}
+
+model Challenge {
+  id           String                @id @default(cuid())
+  slug         String                @unique
+  title        String
+  summary      String
+  difficulty   String
+  targetRps    Int
+  maxLatencyMs Int
+  requirements Json
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  submissions  ChallengeSubmission[]
+}
+
+model ChallengeSubmission {
+  id           String              @id @default(cuid())
+  challengeId  String
+  challenge    Challenge           @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  designId     String?
+  design       ArchitectureDesign? @relation(fields: [designId], references: [id], onDelete: SetNull)
+  passed       Boolean             @default(false)
+  score        Int                 @default(0)
+  feedbackJson Json
+  createdAt    DateTime            @default(now())
+}
